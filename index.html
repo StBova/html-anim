@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Canvas приклади</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f3f3;
+            padding: 20px;
+        }
+        h2 {
+            color: #444;
+        }
+        canvas {
+            display: block;
+            margin-bottom: 30px;
+            background: white;
+            border: 2px solid #111;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+
+<h2>Завдання 1 — Кола різних кольорів</h2>
+<canvas id="myCanvas" width="600" height="400"></canvas>
+
+<h2>Завдання 2 — Анімація руху об'єкта (setInterval)</h2>
+<canvas id="animCanvas" width="600" height="300"></canvas>
+
+<script>
+    
+//  ЗАВДАННЯ 1 — Випадкові кольорові кола
+
+
+const canvas = document.getElementById("myCanvas");
+const ctx = canvas.getContext("2d");
+
+
+function random(min, max) {
+    return Math.floor(Math.random() * (max - min + 1) + min);
+}
+
+for (let i = 0; i < 20; i++) {
+    let x = random(30, canvas.width - 30);
+    let y = random(30, canvas.height - 30);
+    let r = random(10, 40);
+
+    let color = `hsl(${random(0,360)}, 80%, 50%)`;
+
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fillStyle = color;
+    ctx.fill();
+}
+
+//  ЗАВДАННЯ 2 — Анімація рухомого кола
+const canvas2 = document.getElementById("animCanvas");
+const ctx2 = canvas2.getContext("2d");
+
+let x = 70;
+let y = 120;
+let r = 25;
+let speedX = 4;
+let speedY = 3;
+
+function animate() {
+    ctx2.clearRect(0, 0, canvas2.width, canvas2.height);
+
+    ctx2.beginPath();
+    ctx2.arc(x, y, r, 0, Math.PI * 2);
+    ctx2.fillStyle = "#ff4bd8";
+    ctx2.fill();
+
+    x += speedX;
+    y += speedY;
+
+    if (x + r > canvas2.width || x - r < 0) speedX *= -1;
+    if (y + r > canvas2.height || y - r < 0) speedY *= -1;
+}
+setInterval(animate, 20);
+
+</script>
+
+</body>
+</html>
